@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benim Sitem</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", Roboto, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% 20%, #1f2937 0%, #0a0a0a 60%);
+      color: #fff;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+    }
+
+    .logo {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -0.04em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      border-radius: 0.75rem;
+      box-shadow: 0 10px 30px rgba(79, 70, 229, 0.5);
+      font-size: 0.7rem;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #9ca3af;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 3rem auto 4rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 1.2rem + 2vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.05em;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #4f46e5 0%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text p {
+      font-size: 1rem;
+      color: #9ca3af;
+      max-width: 42ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.8rem 1rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 15px 40px rgba(6, 182, 212, 0.4);
+      border: 0;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.8rem 1rem;
+      border-radius: 0.75rem;
+      line-height: 1.2;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 30px 120px rgba(0, 0, 0, 0.9),
+                  0 20px 60px rgba(79, 70, 229, 0.25);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      color: #fff;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle at 30% 30%, rgba(6, 182, 212, .6) 0%, rgba(0,0,0,0) 70%);
+      filter: blur(20px);
+      opacity: 0.5;
+    }
+
+    .hero-card h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16,185,129,.4);
+      color: rgb(110 231 183);
+      padding: 0.2rem 0.5rem;
+      line-height: 1.2;
+      border-radius: 999px;
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 1rem;
+      max-width: 40ch;
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat .num {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .stat .label {
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+
+    section#hakkimda {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 1.5rem;
+    }
+
+    section#hakkimda h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    section#hakkimda p {
+      color: #9ca3af;
+      font-size: 0.95rem;
+      max-width: 60ch;
+    }
+
+    section#iletisim {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 1.5rem 6rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      section#iletisim {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .contact-card {
+      background: rgba(15,23,42,.6);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 30px 120px rgba(0,0,0,.9), 0 20px 60px rgba(6,182,212,.2);
+    }
+
+    .contact-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-card p {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 1rem;
+    }
+
+    form {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: #fff;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.1);
+      color: #fff;
+      padding: 0.8rem 0.8rem;
+      border-radius: 0.6rem;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(6,182,212,.5);
+      box-shadow: 0 0 20px rgba(6,182,212,.4);
+    }
+
+    footer {
+      font-size: 0.7rem;
+      color: #4b5563;
+      text-align: center;
+      padding-bottom: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-icon">★</div>
+      <div>EmirhanPeek</div>
+    </div>
+
+    <nav>
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="hero-text">
+      <h1>
+        Merhaba, ben <span class="gradient-text">Senin Adın</span> 👋
+      </h1>
+      <p>
+        Mini portföy / tanıtım sayfama hoş geldin.
+        Basit, hızlı ve şık. Mobil uyumlu, koyu tema, neon efektler ✨
+      </p>
+
+      <div class="buttons">
+        <a class="btn-primary" href="#iletisim">Benimle İletişime Geç</a>
+        <a class="btn-outline" href="#hakkimda">Daha Fazla Bilgi</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h2>
+        Hızlı Bilgiler
+        <span class="pill">aktif</span>
+      </h2>
+      <p>
+        Front-end meraklısı, içerik üreticisi ve “her şeyi kurcalarım”
+        modunda biri. YouTube + tasarım + oyun dünyası.
+      </p>
+
+      <div class="stat-row">
+        <div class="stat">
+          <div class="num">+3 yıl</div>
+          <div class="label">İçerik Üretimi</div>
+        </div>
+        <div class="stat">
+          <div class="num">24/7</div>
+          <div class="label">Online Zihin</div>
+        </div>
+        <div class="stat">
+          <div class="num">∞</div>
+          <div class="label">Yeni Fikir</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="hakkimda">
+    <h3>Hakkımda</h3>
+    <p>
+      Buraya kendini yazarsın. Ne yapıyorsun? YouTube kanalı mı açıyorsun,
+      grafik mi tasarlıyorsun, e-ticaret mi düşünüyorsun?
+      Hedefin ne?
+    </p>
+  </section>
+
+  <section id="iletisim">
+    <div class="contact-card">
+      <h4>İletişim Formu</h4>
+      <p>Buraya bir mesaj bırak 👇 (form şu an demo)</p>
+
+      <form onsubmit="event.preventDefault(); alert('Mesajın gönderildi (demo).');">
+        <div>
+          <label>Ad Soyad</label>
+          <input placeholder="Adın" required />
+        </div>
+
+        <div>
+          <label>E-posta</label>
+          <input type="email" placeholder="ornek@mail.com" required />
+        </div>
+
+        <div>
+          <label>Mesajın</label>
+          <textarea rows="4" placeholder="Merhaba, sana şunu sormak istiyorum..."></textarea>
+        </div>
+
+        <button class="btn-primary" type="submit">Gönder</button>
+      </form>
+    </div>
+
+    <div class="contact-card">
+      <h4>Direkt Ulaş</h4>
+      <p>
+        E-posta: <strong>seninmailin@example.com</strong><br />
+        Instagram: <strong>@kullaniciadi</strong><br />
+        YouTube: <strong>Benim Kanalım</strong>
+      </p>
+
+      <p style="font-size:0.8rem;color:#6b7280;">
+        Sosyal linkleri butonlara koy:
+      </p>
+
+      <div class="buttons">
+        <a class="btn-outline" href="#">Instagram</a>
+        <a class="btn-outline" href="#">YouTube</a>
+        <a class="btn-outline" href="mailto:seninmailin@example.com">Mail Gönder</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Senin Adın. Tüm hakları saklıdır.
+  </footer>
+</body>
+</html>
